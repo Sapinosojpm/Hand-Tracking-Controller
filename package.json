@@ -1,0 +1,60 @@
+{
+  "name": "ai-air-control",
+  "version": "1.0.0",
+  "type": "module",
+  "main": "src/main/main.js",
+  "author": "AI Developer",
+  "license": "MIT",
+  "description": "Control your PC using hand gestures and voice commands",
+  "scripts": {
+    "dev": "vite",
+    "electron:dev": "cross-env NODE_ENV=development electron .",
+    "start": "concurrently \"npm run dev\" \"wait-on http://localhost:5173 && npm run electron:dev\"",
+    "build": "vite build && electron-builder"
+  },
+  "dependencies": {
+    "@mediapipe/drawing_utils": "^0.3.1675466124",
+    "@mediapipe/hands": "^0.4.1675469240",
+    "@nut-tree-fork/nut-js": "^4.0.0",
+    "clsx": "^2.1.1",
+    "framer-motion": "^12.38.0",
+    "lodash": "^4.17.21",
+    "lucide-react": "^0.473.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "react-webcam": "^7.2.0",
+    "tailwind-merge": "^3.0.1"
+  },
+  "devDependencies": {
+    "@types/lodash": "^4.17.15",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@vitejs/plugin-react": "^4.3.4",
+    "autoprefixer": "^10.4.20",
+    "concurrently": "^9.2.1",
+    "cross-env": "^10.1.0",
+    "electron": "^33.2.1",
+    "electron-builder": "^25.1.8",
+    "electron-rebuild": "^3.2.9",
+    "postcss": "^8.5.1",
+    "tailwindcss": "^3.4.17",
+    "vite": "^6.0.7",
+    "wait-on": "^9.0.5"
+  },
+  "build": {
+    "appId": "com.ai.aircontrol",
+    "productName": "AI Air Control",
+    "directories": {
+      "output": "dist"
+    },
+    "win": {
+      "target": "portable"
+    },
+    "files": [
+      "dist/**/*",
+      "src/main/**/*",
+      "src/preload/**/*",
+      "package.json"
+    ]
+  }
+}
